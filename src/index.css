@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* usethirdchair.com: Inter + Libre Caslon Text italic accents + Fragment Mono. Colours read off the live site. */
+@font-face { font-family: "Inter"; src: url("./fonts/inter-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Caslon"; src: url("./fonts/caslon-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Caslon"; src: url("./fonts/caslon-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "FMono"; src: url("./fonts/fmono-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@theme {
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-serif: "Caslon", Georgia, serif;
+  --font-mono: "FMono", ui-monospace, monospace;
+  --color-ink: #030e11;
+  --color-ink2: #212121;
+  --color-teal: #115569;
+  --color-teal2: #32728b;
+  --color-deep: #0e3f4f;
+  --color-ice: #f0f8fa;
+  --color-warm: #f5f2ef;
+  --color-line: #dfe7ea;
+  --color-mute: #5d6d73;
+  --color-amber: #e8a45a;
+  --color-link: #1863dc;
+}
+
+html { background: var(--color-warm); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--color-teal); color: var(--color-ice); }
+.tnum { font-variant-numeric: tabular-nums; }
+.kin { font-weight: 700; letter-spacing: -0.05em; }
+.it { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+.mono { font-family: var(--font-mono); letter-spacing: 0.02em; }
+.glass { background: #ffffff12; border: 1px solid #ffffff26; backdrop-filter: blur(10px); }
+.sheet { background: #fff; border: 1px solid var(--color-line); box-shadow: 0 30px 70px -45px #0e3f4f55; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.track { animation: ticker 60s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.locked { background: linear-gradient(90deg, #32728b33 0%, #32728b66 40%, #32728b33 80%); background-size: 200% 100%; animation: shimmer 2.4s linear infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.blink { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) { .track, .locked, .blink { animation: none !important; } }
